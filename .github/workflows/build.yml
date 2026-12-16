@@ -1,0 +1,53 @@
+name: Build Unsigned Ultra8miniStudio IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify AppIcon exists
+        run: |
+          if [ ! -f "Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" ]; then
+            echo "ERROR: AppIcon.png missing!"
+            exit 1
+          fi
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build Unsigned App
+        run: |
+          xcodebuild \
+            -project Ultra8miniStudio.xcodeproj \
+            -scheme Ultra8miniStudio \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_IDENTITY="" \
+            clean build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/Ultra8miniStudio.app Payload/
+          zip -r Ultra8miniStudio.ipa Payload
+          ls -lh Ultra8miniStudio.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ultra8miniStudio-IPA
+          path: Ultra8miniStudio.ipa

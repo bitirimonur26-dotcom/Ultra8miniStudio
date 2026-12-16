@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>tr</string>
+	<key>CFBundleDisplayName</key>
+	<string>Ultra8mini Studio</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Ultra8mini akıllı saate Bluetooth üzerinden bağlanmak, bağlantıyı kararlı tutmak ve ayarları eşitlemek için gereklidir.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Ultra8mini akıllı saat ile BLE iletişimi kurmak için Bluetooth izni gereklidir.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Saate canlı hava durumu göndermek ve GPS haritalı antrenman rotası kaydetmek için konum izni gereklidir.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Saat kadranı arka planı olarak fotoğraf seçmek için galeri erişimi gereklidir.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Tasarladığınız özel saat kadranlarını iPhone Fotoğraflar galerinize kaydetmek için izin gereklidir.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Sağlık verilerinizi günlük aktivite halkalarıyla karşılaştırmak için Apple Sağlık okuma izni gereklidir.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Ultra8mini saatten okunan adım ve nabız verilerini Apple Sağlık uygulamasına aktarmak için izin gereklidir.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+	</array>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string></string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
+</dict>
+</plist>
